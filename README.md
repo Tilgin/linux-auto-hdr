@@ -25,6 +25,10 @@ and it switches the screen with `kscreen-doctor`.
 - systemd and Python 3.11 or newer at `/usr/bin/python3`; no extra packages
 - For Windows games, a Proton version with HDR support, such as GE-Proton
 
+If a game's HDR option stays greyed out, check which Proton it uses. Valve's Proton may not
+offer HDR (Proton Experimental didn't, as of December 2026); GE-Proton did. In Steam, set it
+under the game's Properties, Compatibility.
+
 So far it has had limited testing, on Nobara only.
 
 ## Install
