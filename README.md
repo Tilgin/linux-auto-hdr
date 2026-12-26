@@ -1,14 +1,14 @@
 # linux-auto-hdr
 
-Automatic HDR for games on Linux with KDE Plasma. HDR turns on when a game starts and
-goes back to how it was when the game closes, with no per-game setup.
+Turns HDR on when a Steam or Heroic game starts on KDE Plasma, and puts it back when the
+game closes. There is no per-game setup.
 
 It's meant for people who keep HDR off on the desktop and don't want to toggle it by
 hand before and after every game.
 
 ## What it does
 
-- Notices games started from **Steam** or **Heroic** (Lutris support is included but untested).
+- Notices games started from Steam or Heroic (Lutris detection is included but untested).
 - Turns HDR and wide colour gamut on for your HDR screens.
 - Restores the previous setting 2 seconds after the last game closes. If you had HDR on
   already, it stays on.
@@ -54,7 +54,7 @@ Create `~/.config/hdr-games/config.toml`, then run `systemctl --user restart hdr
   by hand, aren't detected yet. List their program names under `extra`.
 - Other desktops (GNOME, Hyprland and so on) aren't supported.
 
-## Something wrong?
+## Troubleshooting
 
     systemctl --user status hdr-games
     journalctl --user -u hdr-games -e
