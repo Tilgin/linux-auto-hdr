@@ -1,0 +1,38 @@
+== MARKED: 18 ==
+25882 parent=25881 env={}
+    ~/.local/share/Steam/steamrt64/reaper | SteamLaunch | AppId=1000 | -- | ~/.local/share/Steam/steamapps/common/SteamLinuxRuntime_4/_v2-entry-point | --verb=waitforexitandrun | -- | ~/.local/share/Steam/compatibilitytools.d/GE-Proton/proton | waitforexitandrun | ~/.local/share/Steam/steamapps/common/ExampleGame/ExampleGame.exe
+25902 parent=25882 env={}
+    ~/.local/share/Steam/steamapps/common/SteamLinuxRuntime_4/pressure-vessel/libexec/steam-runtime-tools-0/srt-bwrap | -- | ~/.local/share/Steam/compatibilitytools.d/GE-Proton/proton | waitforexitandrun | ~/.local/share/Steam/steamapps/common/ExampleGame/ExampleGame.exe
+26001 parent=25902 env={}
+    /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/pv-adverb | -- | ~/.local/share/Steam/compatibilitytools.d/GE-Proton/proton | waitforexitandrun | ~/.local/share/Steam/steamapps/common/ExampleGame/ExampleGame.exe
+26034 parent=26001 env={}
+    python3 | ~/.local/share/Steam/compatibilitytools.d/GE-Proton/proton | waitforexitandrun | ~/.local/share/Steam/steamapps/common/ExampleGame/ExampleGame.exe
+26040 parent=26034 env={}
+    c:\windows\system32\steam.exe | ~/.local/share/Steam/steamapps/common/ExampleGame/ExampleGame.exe
+26042 parent=26001 env={}
+    ~/.local/share/Steam/compatibilitytools.d/GE-Proton/files/lib/wine/../../bin/wineserver
+26046 parent=26001 env={}
+    C:\windows\system32\services.exe
+26049 parent=26001 env={}
+    C:\windows\system32\winedevice.exe
+26059 parent=26001 env={}
+    C:\windows\system32\plugplay.exe
+26065 parent=26001 env={}
+    C:\windows\system32\svchost.exe | -k | LocalServiceNetworkRestricted
+26072 parent=26001 env={}
+    C:\windows\system32\winedevice.exe
+26094 parent=26001 env={}
+    C:\windows\system32\lsass.exe
+26099 parent=26001 env={}
+    C:\windows\system32\explorer.exe | /desktop
+26109 parent=26001 env={}
+    C:\windows\system32\rpcss.exe
+26118 parent=26001 env={}
+    C:\windows\system32\tabtip.exe
+26120 parent=26001 env={}
+    \\?\S:\compatibilitytools.d\GE-Proton\files\share\wine/../xalia/xalia.exe
+26127 parent=26001 env={}
+    S:\steamapps\common\ExampleGame\ExampleGame.exe
+26134 parent=26001 env={}
+    S:\steamapps\common\ExampleGame\UnityCrashHandler64.exe
+== UNMARKED WINDOWS PROGRAMS: 0 ==

@@ -1,0 +1,66 @@
+# linux-auto-hdr
+
+Automatic HDR for games on Linux with KDE Plasma. HDR turns on when a game starts and
+goes back to how it was when the game closes, with no per-game setup.
+
+It's meant for people who keep HDR off on the desktop and don't want to toggle it by
+hand before and after every game.
+
+## What it does
+
+- Notices games started from **Steam** or **Heroic** (Lutris support is included but untested).
+- Turns HDR and wide colour gamut on for your HDR screens.
+- Restores the previous setting 2 seconds after the last game closes. If you had HDR on
+  already, it stays on.
+- Leaves HDR alone when only a launcher is open.
+- Sets `PROTON_ENABLE_WAYLAND=1` and `PROTON_ENABLE_HDR=1` so Windows games can offer HDR.
+
+It's a small Python background service: once a second it looks at the running processes,
+and it switches the screen with `kscreen-doctor`.
+
+## Requirements
+
+- KDE Plasma on Wayland with an HDR screen (`kscreen-doctor`)
+- systemd and Python 3.11 or newer at `/usr/bin/python3`; no extra packages
+- For Windows games, a Proton version with HDR support, such as GE-Proton
+
+So far it has had limited testing, on Nobara only.
+
+## Install
+
+    git clone https://github.com/Tilgin/linux-auto-hdr
+    cd linux-auto-hdr
+    ./install.sh
+
+Then log out and back in. No root is needed. To update, `git pull` and run `./install.sh`
+again. To remove it, run `./uninstall.sh`.
+
+The two Proton settings apply to every Proton game. If one misbehaves (for example the
+Steam overlay or controller input), remove `~/.config/environment.d/90-hdr-games.conf`
+and log in again.
+
+## Settings (optional)
+
+Create `~/.config/hdr-games/config.toml`, then run `systemctl --user restart hdr-games`:
+
+    screens = ["DP-1"]       # default: every HDR-capable screen
+    ignore = ["someprogram"] # not a game (added to the built-in list)
+    extra = ["mygame"]       # program names to treat as games
+    off_delay = 2            # seconds to wait after the last game closes
+
+## Known limits
+
+- Games inside Battle.net, the EA app or Ubisoft Connect, and some games added to Heroic
+  by hand, aren't detected yet. List their program names under `extra`.
+- Other desktops (GNOME, Hyprland and so on) aren't supported.
+
+## Something wrong?
+
+    systemctl --user status hdr-games
+    journalctl --user -u hdr-games -e
+
+To run the tests: `python3 -m unittest`
+
+## License
+
+MIT, see [LICENSE](LICENSE).

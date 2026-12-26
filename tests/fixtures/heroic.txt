@@ -1,0 +1,36 @@
+== MARKED: 17 ==
+27035 parent=8143 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    /usr/bin/python3 | -sP | /usr/bin/umu-run | ~/Games/Heroic/OtherGame/Ship/OtherGame.exe | -AUTH_PASSWORD=<removed>
+27050 parent=27035 env={'HEROIC_APP_NAME': '00000000000000000000000000000000', 'HEROIC_APP_RUNNER': 'legendary'}
+    ~/.local/share/umu/steamrt4/pressure-vessel/libexec/steam-runtime-tools-0/srt-bwrap | -- | ~/.local/share/umu/umu-shim | ~/.config/heroic/tools/proton/GE-Proton/proton | waitforexitandrun | ~/Games/Heroic/OtherGame/Ship/OtherGame.exe | /c | ../ | /VerboseScriptLogging=false | /DebugKeysEnabled=false | /UnsafeDebugKeysEnabled=false | /LiveCreateTextures=false | /CheckNonExistingTextures=false | /DirectLoadShell=true | /SaveCollectionRateFloat=0.05 | /SaveCollectionDeathInterval=10 | /strictpackagechecks=true | -AUTH_LOGIN=<removed> | -AUTH_PASSWORD=<removed> | -AUTH_TYPE=<removed> | -epicapp=00000000000000000000000000000000 | -epicenv=Prod | -EpicPortal | -epicusername=<removed> | -epicuserid=<removed> | -epiclocale=en | -epicsandboxid=36a21c249987423a93f8442cc40a0e33 | -epicdeploymentid=74f6859a27c24fdeab807e336d66b5d4
+27155 parent=27050 env={'HEROIC_APP_NAME': '00000000000000000000000000000000', 'HEROIC_APP_RUNNER': 'legendary'}
+    /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/pv-adverb | -- | ~/.local/share/umu/umu-shim | ~/.config/heroic/tools/proton/GE-Proton/proton | waitforexitandrun | ~/Games/Heroic/OtherGame/Ship/OtherGame.exe | /c | ../ | /VerboseScriptLogging=false | /DebugKeysEnabled=false | /UnsafeDebugKeysEnabled=false | /LiveCreateTextures=false | /CheckNonExistingTextures=false | /DirectLoadShell=true | /SaveCollectionRateFloat=0.05 | /SaveCollectionDeathInterval=10 | /strictpackagechecks=true | -AUTH_LOGIN=<removed> | -AUTH_PASSWORD=<removed> | -AUTH_TYPE=<removed> | -epicapp=00000000000000000000000000000000 | -epicenv=Prod | -EpicPortal | -epicusername=<removed> | -epicuserid=<removed> | -epiclocale=en | -epicsandboxid=36a21c249987423a93f8442cc40a0e33 | -epicdeploymentid=74f6859a27c24fdeab807e336d66b5d4
+27188 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    python3 | ~/.config/heroic/tools/proton/GE-Proton/proton | waitforexitandrun | ~/Games/Heroic/OtherGame/Ship/OtherGame.exe | -AUTH_PASSWORD=<removed>
+28355 parent=27188 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    c:\windows\system32\umu.exe | ~/Games/Heroic/OtherGame/Ship/OtherGame.exe | -AUTH_PASSWORD=<removed>
+28357 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    ~/.config/heroic/tools/proton/GE-Proton/files/lib/wine/../../bin/wineserver
+28361 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\services.exe
+28365 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\winedevice.exe
+28376 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\plugplay.exe
+28382 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\svchost.exe | -k | LocalServiceNetworkRestricted
+28389 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\winedevice.exe
+28411 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\lsass.exe
+28416 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\explorer.exe | /desktop
+28442 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\rpcss.exe
+28451 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    C:\windows\system32\tabtip.exe
+28459 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    X:\Games\Heroic\OtherGame\Ship\OtherGame.exe | -AUTH_PASSWORD=<removed>
+28463 parent=27155 env={'HEROIC_APP_RUNNER': 'legendary', 'HEROIC_APP_NAME': '00000000000000000000000000000000'}
+    X:\Games\Heroic\OtherGame\Ship\crashpad_handler.exe
+== UNMARKED WINDOWS PROGRAMS: 0 ==

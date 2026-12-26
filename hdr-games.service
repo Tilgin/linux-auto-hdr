@@ -1,0 +1,13 @@
+[Unit]
+Description=Turn HDR on while a game runs
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/.local/share/hdr-games
+ExecStart=/usr/bin/python3 -m hdr_games
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

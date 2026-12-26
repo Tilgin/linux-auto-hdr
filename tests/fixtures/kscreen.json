@@ -1,0 +1,11 @@
+{
+    "outputs": [
+        {
+            "name": "DP-1",
+            "connected": true,
+            "enabled": true,
+            "hdr": true,
+            "wcg": true
+        }
+    ]
+}
