@@ -12,10 +12,11 @@ hand before and after every game.
 - Turns HDR and wide colour gamut on for your HDR screens.
 - Restores the previous setting 2 seconds after the last game closes. If you had HDR on
   already, it stays on.
-- Leaves HDR alone when only a launcher is open.
+- Leaves HDR alone when only a launcher is open. For Windows games it switches when the
+  game's own program starts.
 - Sets `PROTON_ENABLE_WAYLAND=1` and `PROTON_ENABLE_HDR=1` so Windows games can offer HDR.
 
-It's a small Python background service: every 2 seconds it looks at the running processes,
+It's a small Python background service: twice a second it looks at the running processes,
 and it switches the screen with `kscreen-doctor`.
 
 ## Requirements

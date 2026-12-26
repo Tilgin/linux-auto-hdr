@@ -18,7 +18,7 @@ class Config:
     screens: list[str] | None = None  # None: every HDR-capable screen
     ignore: set[str] = field(default_factory=lambda: set(DEFAULT_IGNORE))
     extra: set[str] = field(default_factory=set)
-    interval: float = 2.0
+    interval: float = 0.5
     off_delay: float = 2.0
 
 
@@ -44,7 +44,7 @@ def load_config(path: Path = DEFAULT_PATH) -> Config:
             screens=_names(data, "screens") if "screens" in data else None,
             ignore=set(DEFAULT_IGNORE) | set(_names(data, "ignore")),
             extra=set(_names(data, "extra")),
-            interval=_seconds(data, "interval", 2.0, 0.1),
+            interval=_seconds(data, "interval", 0.5, 0.1),
             off_delay=_seconds(data, "off_delay", 2.0, 0.0),
         )
     except FileNotFoundError:

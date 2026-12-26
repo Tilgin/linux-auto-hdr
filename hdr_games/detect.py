@@ -10,6 +10,9 @@ LAUNCHERS = frozenset({
     "steam", "heroic", "com.heroicgameslauncher.hgl", "lutris",
     "battle.net", "eadesktop", "ealauncher", "upc", "ubisoftconnect",
 })
+# Programs that run Windows games.
+WINE = frozenset({"proton", "umu-run", "wine", "wine64", "wine-preloader",
+                  "wine64-preloader", "wineserver"})
 # Folders in a Windows game's setup that hold no games.
 NOT_GAMES = re.compile(
     r"^[a-z]:\\(windows|programdata)\\|\\(_commonredist|steamworks shared|battle\.net|ea desktop"
@@ -90,6 +93,12 @@ def _steam_id(proc: Proc) -> str | None:
     return None
 
 
+def _uses_wine(proc: Proc) -> bool:
+    if proc.argv and re.match(r"[a-z]:\\", proc.argv[0], re.I):
+        return True
+    return any(re.split(r"[\\/]", arg)[-1] in WINE for arg in proc.argv)
+
+
 def _windows_game(proc: Proc, ignore: set[str]) -> bool:
     path = proc.argv[0] if proc.argv else ""
     return (bool(re.match(r"[a-z]:\\", path, re.I)) and not NOT_GAMES.search(path)
@@ -125,7 +134,13 @@ def find_games(procs: list[Proc], ignore: set[str], extra: set[str]) -> set[str]
     for game, members in groups.items():
         hits = {name for p in members
                 for name in (_program(p), _plain(p.env.get("GAME_NAME", ""))) if name in ignore}
-        # Ubisoft and EA games start their launcher too: then look for the game itself.
-        if not hits or (hits <= LAUNCHERS and any(_windows_game(p, ignore) for p in members)):
+        if not hits <= LAUNCHERS:
+            continue
+        # With Wine or Proton, wrappers and publisher launchers start before the game,
+        # so wait for the game's own program. Native games count straight away.
+        if any(_uses_wine(p) for p in members):
+            if any(_windows_game(p, ignore) for p in members):
+                found.add(game)
+        elif not hits:
             found.add(game)
     return found

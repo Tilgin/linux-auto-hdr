@@ -13,7 +13,7 @@ On Nobara (KDE Plasma), HDR turns on when a game starts and goes back when it cl
 - **C. Launch scripts:** simplest, but needs setup on every game or launcher.
 
 ## How it works
-A small Python program (standard library only) runs as a systemd user service. Every 2 seconds it looks at the running processes. Only your own processes are looked at. A process counts as a game only if it carries a launcher's mark:
+A small Python program (standard library only) runs as a systemd user service. Twice a second it looks at the running processes. Only your own processes are looked at. A process counts as a game only if it carries a launcher's mark:
 
 | Launcher | Mark |
 |---|---|
@@ -30,6 +30,9 @@ A small Python program (standard library only) runs as a systemd user service. E
 2. Fewer gaps:
    - Launchers inside launchers (Battle.net, EA app, Ubisoft Connect): ignore the launcher's own programs and helpers, and count another program from a game folder as the game. The same rule makes HDR wait past a publisher launcher that Steam opens.
    - Heroic's game list: read which games were added by hand and watch for their program files.
+
+With Wine or Proton, a game counts only once its own Windows program is running, not while
+wrappers or launchers are starting.
 
 ## Settings (one small text file)
 - Screens: which to switch (default: every HDR-capable one).

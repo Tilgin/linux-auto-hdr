@@ -109,6 +109,21 @@ class FindGames(unittest.TestCase):
         self.assertEqual(self.default_games(folder + r"\wallpaper64.exe",
                                             folder + r"\bin\ui32.exe"), set())
 
+    def test_heroic_launcher_starting_finds_nothing(self):
+        argv = ["/usr/bin/python3", "/usr/bin/umu-run", "/g/Battle.net Launcher.exe"]
+        self.assertEqual(games([Proc(1, 0, argv, {"HEROIC_APP_NAME": "bnet"})]), set())
+
+    def test_steam_proton_starting_finds_nothing(self):
+        proton = ["proton", "waitforexitandrun", "/g/game.exe"]
+        procs = [
+            Proc(1, 0, ["/s/reaper", "SteamLaunch", "AppId=5", "--", *proton], {}),
+            Proc(2, 1, ["python3", "/p/proton", *proton[1:]], {}),
+        ]
+        self.assertEqual(games(procs), set())
+
+    def test_native_game_with_exe_argument_still_found(self):
+        self.assertEqual(self.default_games("/g/mono", "/g/Game.exe"), {"steam:5"})
+
     def test_app_id_must_be_a_number(self):
         argv = ["/s/reaper", "SteamLaunch", "AppId=1\nHDR restored", "--", "x"]
         self.assertEqual(games([Proc(1, 0, argv, {})]), set())
