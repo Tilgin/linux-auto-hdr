@@ -6,6 +6,11 @@ app="$HOME/.local/share/hdr-games"
 units="$HOME/.config/systemd/user"
 envdir="$HOME/.config/environment.d"
 
+fail() { echo "Not installed: $1" >&2; exit 1; }
+command -v kscreen-doctor >/dev/null || fail "'kscreen-doctor' not found. This needs KDE Plasma."
+/usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' ||
+  fail "this needs Python 3.11 or newer at /usr/bin/python3."
+
 mkdir -p "$app/hdr_games" "$units" "$envdir"
 rm -f "$app"/hdr_games/*.py
 cp hdr_games/*.py "$app/hdr_games/"

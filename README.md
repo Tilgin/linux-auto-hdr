@@ -15,7 +15,7 @@ hand before and after every game.
 - Leaves HDR alone when only a launcher is open.
 - Sets `PROTON_ENABLE_WAYLAND=1` and `PROTON_ENABLE_HDR=1` so Windows games can offer HDR.
 
-It's a small Python background service: once a second it looks at the running processes,
+It's a small Python background service: every 2 seconds it looks at the running processes,
 and it switches the screen with `kscreen-doctor`.
 
 ## Requirements
@@ -50,8 +50,10 @@ Create `~/.config/hdr-games/config.toml`, then run `systemctl --user restart hdr
 
 ## Known limits
 
-- Games inside Battle.net, the EA app or Ubisoft Connect, and some games added to Heroic
-  by hand, aren't detected yet. List their program names under `extra`.
+- Ubisoft, EA and Battle.net games are detected when started through Steam or Heroic. This
+  has only been tested with made-up process lists. If one is missed, add its program name
+  under `extra`.
+- Some games added to Heroic by hand aren't detected yet. Add them under `extra` too.
 - Other desktops (GNOME, Hyprland and so on) aren't supported.
 
 ## Troubleshooting

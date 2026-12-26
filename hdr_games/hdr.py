@@ -24,7 +24,7 @@ def _capable() -> dict[str, dict[str, bool]]:
         return {
             screen["name"]: {key: screen[key] for key in SETTINGS if key in screen}
             for screen in json.loads(_run("-j"))["outputs"]
-            if screen["connected"] and "hdr" in screen
+            if screen["connected"] and screen.get("enabled", True) and "hdr" in screen
         }
     except (ValueError, KeyError, TypeError) as error:
         raise HdrError(f"kscreen-doctor gave unexpected output: {error!r}") from error

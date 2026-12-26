@@ -13,7 +13,7 @@ On Nobara (KDE Plasma), HDR turns on when a game starts and goes back when it cl
 - **C. Launch scripts:** simplest, but needs setup on every game or launcher.
 
 ## How it works
-A small Python program (standard library only) runs as a systemd user service. Once a second it looks at the running processes. Only your own processes are looked at. A process counts as a game only if it carries a launcher's mark:
+A small Python program (standard library only) runs as a systemd user service. Every 2 seconds it looks at the running processes. Only your own processes are looked at. A process counts as a game only if it carries a launcher's mark:
 
 | Launcher | Mark |
 |---|---|
@@ -40,7 +40,7 @@ A small Python program (standard library only) runs as a systemd user service. O
 `~/.config/environment.d/` sets `PROTON_ENABLE_WAYLAND=1` and `PROTON_ENABLE_HDR=1`. Windows games need a Proton version that supports this, such as GE-Proton.
 
 ## Known limits
-- Until stage 2: games inside Battle.net and similar, and some hand-added Heroic games, need "extra games".
+- Until Heroic's game list is read, some hand-added Heroic games need "extra games".
 - Stage 2 timing: HDR switches as the game program starts, so a game that checks very quickly could miss it.
 - A launcher update could add a helper that looks like a game. Fix: ignore list.
 

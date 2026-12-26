@@ -16,30 +16,44 @@ class Watcher:
         self.on = False  # HDR has been switched on for the current game
         self.idle_since = None
         self.last_error = None
+        self.failures = 0
+        self.retry_at = 0.0
+        self.playing = False
 
     def tick(self, games: set[str], now: float) -> None:
+        if bool(games) != self.playing:  # a game started or the last one closed
+            self.playing = bool(games)
+            self.failures, self.retry_at = 0, now
         if games:
             self.idle_since = None
             if not self.on:
-                self._try(self._enable)
+                self._try(self._enable, now)
         elif self.state_file.exists():
             if self.idle_since is None:
                 self.idle_since = now
             if now - self.idle_since >= self.config.off_delay:
-                self.restore()
+                self.on = False
+                self._try(self._restore, now)
         else:
             self.on = False
 
     def restore(self) -> None:
+        """Put the screens back now, for example when the service stops."""
         self.on = False
-        self._try(self._restore)
+        self.retry_at = 0.0
+        self._try(self._restore, 0.0)
 
-    def _try(self, action) -> None:
+    def _try(self, action, now: float) -> None:
+        if now < self.retry_at:
+            return
         try:
             action()
-            self.last_error = None
+            self.last_error, self.failures = None, 0
         except (self.hdr.HdrError, OSError) as error:
-            if str(error) != self.last_error:  # don't repeat it every second
+            # Wait 1, 2, 4 ... 30 seconds, so a lasting problem isn't hammered.
+            self.retry_at = now + min(30, 2 ** self.failures)
+            self.failures = min(self.failures + 1, 5)
+            if str(error) != self.last_error:  # don't repeat it
                 logging.error("%s (will retry)", error)
             self.last_error = str(error)
 
@@ -69,7 +83,7 @@ class Watcher:
     def _enable(self) -> None:
         current = self.hdr.get_state(self.config.screens)
         if not current:
-            return  # no HDR screen connected right now
+            raise self.hdr.HdrError("no HDR screen connected (check \"screens\" in the settings)")
         # A saved screen may already be switched by us, so never overwrite it.
         saved = self._saved()
         before = {**current, **saved}
@@ -93,6 +107,6 @@ class Watcher:
         missing = {name: state for name, state in saved.items() if name not in connected}
         if missing:
             self._save(missing)
-            self.idle_since = None
+            raise self.hdr.HdrError(f"waiting to restore screen {', '.join(missing)}")
         else:
             self.state_file.unlink()

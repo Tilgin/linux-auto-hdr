@@ -2,25 +2,14 @@
 """Show how running games look to the system. Only reads; changes nothing."""
 import os
 import re
+import sys
 
-KEYS = ("HEROIC_APP_NAME", "HEROIC_APP_RUNNER", "LUTRIS_GAME_UUID", "GAME_NAME")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from hdr_games.detect import read_processes  # noqa: E402
+
+
 WINDOWS = re.compile(r"\.exe\b|wine|proton|umu", re.I)
 HOME = os.path.expanduser("~")
-
-
-def read(pid):
-    base = f"/proc/{pid}"
-    with open(f"{base}/cmdline", "rb") as f:
-        argv = [a.decode(errors="replace") for a in f.read().split(b"\0") if a]
-    with open(f"{base}/stat") as f:
-        ppid = int(f.read().rsplit(")", 1)[1].split()[1])
-    try:
-        with open(f"{base}/environ", "rb") as f:
-            pairs = (e.decode(errors="replace").partition("=") for e in f.read().split(b"\0"))
-            env = {k: v for k, _, v in pairs if k in KEYS}
-    except PermissionError:
-        env = {}
-    return ppid, argv, env
 
 
 def hide_user(text):
@@ -41,15 +30,7 @@ def clean(argv):
 
 
 def main():
-    procs = {}
-    for name in os.listdir("/proc"):
-        if name.isdigit() and int(name) != os.getpid():
-            try:
-                if os.stat(f"/proc/{name}").st_uid != os.getuid():
-                    continue
-                procs[int(name)] = read(name)
-            except OSError:
-                pass  # the process ended or isn't ours
+    procs = {p.pid: (p.ppid, p.argv, p.env) for p in read_processes() if p.pid != os.getpid()}
 
     marked = {
         pid for pid, (_, argv, env) in procs.items()

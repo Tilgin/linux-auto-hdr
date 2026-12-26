@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from hdr_games.config import DEFAULT_IGNORE
 from hdr_games.detect import Proc, find_games, read_processes
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -75,6 +76,38 @@ class FindGames(unittest.TestCase):
         procs = [Proc(1, 0, [r"X:\Games\Mine\Mine.exe"], {})]
         self.assertEqual(games(procs, {"mine"}), {"extra:mine"})
 
+
+    def steam_group(self, *paths):
+        reaper = Proc(1, 0, ["/s/reaper", "SteamLaunch", "AppId=5", "--", "x"], {})
+        return [reaper] + [Proc(i, 1, [path], {}) for i, path in enumerate(paths, 2)]
+
+    def default_games(self, *paths):
+        return find_games(self.steam_group(*paths), set(DEFAULT_IGNORE), set())
+
+    def test_game_beside_publisher_launcher_found(self):
+        game = r"S:\steamapps\common\G\game.exe"
+        for launcher in (r"C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\upc.exe",
+                         r"C:\Program Files\Electronic Arts\EA Desktop\EADesktop.exe"):
+            self.assertEqual(self.default_games(launcher, game), {"steam:5"})
+
+    def test_launcher_and_its_helpers_find_nothing(self):
+        self.assertEqual(self.default_games(
+            r"C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\upc.exe",
+            r"C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\UplayWebCore.exe",
+            r"C:\ProgramData\Battle.net\Agent\Agent.exe",
+            r"S:\steamapps\common\Steamworks Shared\_CommonRedist\vc_redist.exe",
+            r"c:\windows\system32\steam.exe",
+            r"\\?\S:\compatibilitytools.d\GE\xalia.exe"), set())
+
+    def test_ubisoft_games_folder_counts(self):
+        self.assertEqual(self.default_games(
+            r"C:\Ubisoft\Ubisoft Game Launcher\upc.exe",
+            r"C:\Ubisoft\Ubisoft Game Launcher\games\G\g.exe"), {"steam:5"})
+
+    def test_wallpaper_engine_stays_ignored(self):
+        folder = r"S:\steamapps\common\wallpaper_engine"
+        self.assertEqual(self.default_games(folder + r"\wallpaper64.exe",
+                                            folder + r"\bin\ui32.exe"), set())
 
     def test_app_id_must_be_a_number(self):
         argv = ["/s/reaper", "SteamLaunch", "AppId=1\nHDR restored", "--", "x"]

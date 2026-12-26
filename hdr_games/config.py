@@ -5,14 +5,12 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .detect import LAUNCHERS
+
 DEFAULT_PATH = Path.home() / ".config" / "hdr-games" / "config.toml"
 
-# Program names of launchers and other things that are not games.
-DEFAULT_IGNORE = frozenset({
-    "steam", "heroic", "com.heroicgameslauncher.hgl", "lutris",
-    "battle.net", "eadesktop", "ealauncher", "upc", "ubisoftconnect",
-    "wallpaper32", "wallpaper64",
-})
+# Program names that are not games.
+DEFAULT_IGNORE = LAUNCHERS | {"wallpaper32", "wallpaper64"}
 
 
 @dataclass
@@ -20,7 +18,7 @@ class Config:
     screens: list[str] | None = None  # None: every HDR-capable screen
     ignore: set[str] = field(default_factory=lambda: set(DEFAULT_IGNORE))
     extra: set[str] = field(default_factory=set)
-    interval: float = 1.0
+    interval: float = 2.0
     off_delay: float = 2.0
 
 
@@ -46,7 +44,7 @@ def load_config(path: Path = DEFAULT_PATH) -> Config:
             screens=_names(data, "screens") if "screens" in data else None,
             ignore=set(DEFAULT_IGNORE) | set(_names(data, "ignore")),
             extra=set(_names(data, "extra")),
-            interval=_seconds(data, "interval", 1.0, 0.1),
+            interval=_seconds(data, "interval", 2.0, 0.1),
             off_delay=_seconds(data, "off_delay", 2.0, 0.0),
         )
     except FileNotFoundError:

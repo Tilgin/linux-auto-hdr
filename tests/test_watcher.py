@@ -139,6 +139,16 @@ class Watching(unittest.TestCase):
             self.watcher.tick({"a"}, 0)
         self.assertEqual(self.hdr.sets, [])
 
+    def test_no_matching_screen_logged_once_and_backs_off(self):
+        self.hdr.state = {}
+        reads = []
+        self.hdr.get_state = lambda screens: reads.append(1) or {}
+        with self.assertLogs(level="ERROR") as logs:
+            for now in range(600):
+                self.watcher.tick({"a"}, now)
+        self.assertEqual(len(logs.output), 1)
+        self.assertLess(len(reads), 30)
+
     def test_settings(self):
         path = self.folder / "config.toml"
         self.assertEqual(load_config(path), Config())
