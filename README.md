@@ -49,6 +49,9 @@ and log in again.
 Skip this unless you have this monitor. It keeps the monitor's Ambiglow lights dark and lets
 them run only while a game is open, with the effect chosen in the monitor's menu.
 
+While the lights are kept dark, the monitor greys out its Ambiglow menu. Change the effect or
+brightness while a game is running.
+
 With the monitor's USB cable connected, run this after `./install.sh`:
 
     ./install-ambiglow.sh
