@@ -5,6 +5,7 @@ import threading
 import time
 from pathlib import Path
 
+from .ambiglow import Ambiglow
 from .config import load_config
 from .detect import find_games, read_processes
 from .watcher import Watcher
@@ -20,6 +21,7 @@ def main() -> None:
 
     config = load_config()
     watcher = Watcher(config, STATE_FILE)
+    lights = Ambiglow(config.off_delay) if config.ambiglow else None
     running = set()
     logging.info("Watching for games")
     while not stop.is_set():
@@ -27,9 +29,14 @@ def main() -> None:
         if games != running:
             logging.info("Games running: %s", ", ".join(sorted(games)) or "none")
             running = games
-        watcher.tick(games, time.monotonic())
+        now = time.monotonic()
+        watcher.tick(games, now)
+        if lights:
+            lights.tick(bool(games), now)
         stop.wait(config.interval)
     watcher.restore()
+    if lights:
+        lights.restore()
 
 
 if __name__ == "__main__":

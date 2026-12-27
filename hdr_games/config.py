@@ -20,6 +20,7 @@ class Config:
     extra: set[str] = field(default_factory=set)
     interval: float = 0.5
     off_delay: float = 2.0
+    ambiglow: bool = False
 
 
 def _names(data: dict, key: str) -> list[str]:
@@ -36,6 +37,13 @@ def _seconds(data: dict, key: str, default: float, minimum: float) -> float:
     return float(value)
 
 
+def _flag(data: dict, key: str) -> bool:
+    value = data.get(key, False)
+    if not isinstance(value, bool):
+        raise ValueError(f'"{key}" must be true or false')
+    return value
+
+
 def load_config(path: Path = DEFAULT_PATH) -> Config:
     try:
         with open(path, "rb") as f:
@@ -46,6 +54,7 @@ def load_config(path: Path = DEFAULT_PATH) -> Config:
             extra=set(_names(data, "extra")),
             interval=_seconds(data, "interval", 0.5, 0.1),
             off_delay=_seconds(data, "off_delay", 2.0, 0.0),
+            ambiglow=_flag(data, "ambiglow"),
         )
     except FileNotFoundError:
         return Config()

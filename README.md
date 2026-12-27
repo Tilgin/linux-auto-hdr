@@ -44,6 +44,19 @@ The two Proton settings apply to every Proton game. If one misbehaves (for examp
 Steam overlay or controller input), remove `~/.config/environment.d/90-hdr-games.conf`
 and log in again.
 
+## Ambiglow add-on (Philips Evnia 34M2C6500 only)
+
+Skip this unless you have this monitor. It keeps the monitor's Ambiglow lights dark and lets
+them run only while a game is open, with the effect chosen in the monitor's menu.
+
+With the monitor's USB cable connected, run this after `./install.sh`:
+
+    ./install-ambiglow.sh
+
+It asks for `sudo` once, to give your user access to the lighting device. To remove it, run
+`./install-ambiglow.sh --remove`, also before uninstalling the app. No other monitor has
+been tested.
+
 ## Settings (optional)
 
 Create `~/.config/hdr-games/config.toml`, then run `systemctl --user restart hdr-games`:
