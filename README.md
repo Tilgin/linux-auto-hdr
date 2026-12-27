@@ -12,6 +12,7 @@ hand before and after every game.
 - Turns HDR and wide colour gamut on for your HDR screens.
 - Restores the previous setting 2 seconds after the last game closes. If you had HDR on
   already, it stays on.
+- Optionally turns on Do Not Disturb and pauses Night Light while a game runs (see Settings).
 - Leaves HDR alone when only a launcher is open. For Windows games it switches when the
   game's own program starts.
 - Sets `PROTON_ENABLE_WAYLAND=1` and `PROTON_ENABLE_HDR=1` so Windows games can offer HDR.
@@ -68,6 +69,8 @@ Create `~/.config/hdr-games/config.toml`, then run `systemctl --user restart hdr
     ignore = ["someprogram"] # not a game (added to the built-in list)
     extra = ["mygame"]       # program names to treat as games
     off_delay = 2            # seconds to wait after the last game closes
+    do_not_disturb = true    # no notification popups while a game runs
+    pause_night_light = true # normal colours while a game runs
 
 ## Known limits
 

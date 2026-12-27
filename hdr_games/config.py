@@ -21,6 +21,8 @@ class Config:
     interval: float = 0.5
     off_delay: float = 2.0
     ambiglow: bool = False
+    do_not_disturb: bool = False
+    pause_night_light: bool = False
 
 
 def _names(data: dict, key: str) -> list[str]:
@@ -55,6 +57,8 @@ def load_config(path: Path = DEFAULT_PATH) -> Config:
             interval=_seconds(data, "interval", 0.5, 0.1),
             off_delay=_seconds(data, "off_delay", 2.0, 0.0),
             ambiglow=_flag(data, "ambiglow"),
+            do_not_disturb=_flag(data, "do_not_disturb"),
+            pause_night_light=_flag(data, "pause_night_light"),
         )
     except FileNotFoundError:
         return Config()
